@@ -5,15 +5,16 @@
 
 ;; @secstart->@secname <nsrc>
 (ns bio-site.ui.components.theme-toggle
-  (:require [bio-site.utils.theme :as theme]))
+  (:require [bio-site.i18n :as i18n]
+            [bio-site.utils.theme :as theme]))
 ;; @secend->@secname   <nsrc>
 
 ;; @funcinfo <theme toggle button component>
 (defn theme-toggle []
   [:button.theme-btn
    {:type "button"
-    :aria-label (if (= @theme/theme-state :dark)
-                  "switch to light theme"
-                  "switch to dark theme")
+    :aria-label (i18n/t (if (= @theme/theme-state :dark)
+                          :theme/aria-light
+                          :theme/aria-dark))
     :on-click theme/toggle!}
    "d/l"])

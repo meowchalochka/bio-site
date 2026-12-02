@@ -7,6 +7,7 @@
 (ns bio-site.ui.components.palette
   (:require [clojure.string :as str]
             [reagent.core :as r]
+            [bio-site.i18n :as i18n]
             [bio-site.router :as router]
             [bio-site.data.articles :as articles]))
 ;; @secend->@secname   <nsrq>
@@ -20,15 +21,15 @@
 ;; @secstart->@secname <items>
   ;; @funcinfo <all palette entries: pages plus writing articles>
 (defn- all-items []
-  (concat [{:label "home" :hint "page" :path "/"}
-           {:label "about" :hint "page" :path "/about"}
-           {:label "projects" :hint "page" :path "/projects"}
-           {:label "writing" :hint "page" :path "/writing"}
-           {:label "communication" :hint "page" :path "/communication"}
-           {:label "contacts" :hint "page" :path "/contacts"}]
+  (concat [{:label (i18n/t :palette/home) :hint (i18n/t :palette/hint-page) :path "/"}
+           {:label (i18n/t :palette/about) :hint (i18n/t :palette/hint-page) :path "/about"}
+           {:label (i18n/t :palette/projects) :hint (i18n/t :palette/hint-page) :path "/projects"}
+           {:label (i18n/t :palette/writing) :hint (i18n/t :palette/hint-page) :path "/writing"}
+           {:label (i18n/t :palette/communication) :hint (i18n/t :palette/hint-page) :path "/communication"}
+           {:label (i18n/t :palette/contacts) :hint (i18n/t :palette/hint-page) :path "/contacts"}]
           (map (fn [{:keys [slug title]}]
-                 {:label title :hint "article" :path (str "/writing/" slug)})
-               articles/articles)))
+                 {:label title :hint (i18n/t :palette/hint-article) :path (str "/writing/" slug)})
+               (filter #(= (:lang %) (name @i18n/lang)) articles/articles))))
 ;; @secend->@secname   <items>
 
 ;; @funcinfo <open palette and reset query>
@@ -79,7 +80,7 @@
              [:div.palette-box
               [:input.palette-input
                {:type        "text"
-                :placeholder "type a page or article..."
+                :placeholder (i18n/t :palette/placeholder)
                 :auto-focus  true
                 :value       @query
                 :on-change   (fn [e]
@@ -107,5 +108,5 @@
                      [:span.palette-label label]
                      [:span.palette-hint hint]])
                   matches)
-                 [:div.palette-empty "nothing found"])]]]))) })))
+                 [:div.palette-empty (i18n/t :palette/empty)])]]]))) })))
 ;; @secend->@secname   <palette>
