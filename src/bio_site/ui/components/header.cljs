@@ -6,7 +6,9 @@
 ;; @secstart->@secname <nsrc>
 (ns bio-site.ui.components.header
   (:require [bio-site.ui.components.theme-toggle :refer [theme-toggle]]
+            [bio-site.ui.components.lang-toggle :refer [lang-toggle]]
             [bio-site.ui.components.palette :as palette]
+            [bio-site.i18n :as i18n]
             [bio-site.router :as router]))
 ;; @secend->@secname   <nsrc>
 
@@ -30,26 +32,29 @@
    [:nav.header-nav
 
     ;; @info <routing in "/" home page, if active => highlight>
-    [nav-link "/" "home"]
+    [nav-link "/" (i18n/t :nav/home)]
 
     ;; @info <routing in "/about" about page, if active => highlight>
-    [nav-link "/about" "about"]
+    [nav-link "/about" (i18n/t :nav/about)]
 
     ;; @info <routing in "/projects" projects page, if active => highlight>
-    [nav-link "/projects" "projects"]
+    [nav-link "/projects" (i18n/t :nav/projects)]
 
     ;; @info <routing in "/writing" writing page, if active => highlight>
-    [nav-link "/writing" "writing"]
+    [nav-link "/writing" (i18n/t :nav/writing)]
 
     ;; @info <routing in "/contacts" contacts page, if active => highlight>
-    [nav-link "/contacts" "contacts"]]
+    [nav-link "/contacts" (i18n/t :nav/contacts)]]
    ;; @secend->@secname    <navigation>
 
-   ;; @secstart->@secname <actions> :: @secinfo <palette and theme buttons>
+   ;; @secstart->@secname <actions> :: @secinfo <palette, language and theme buttons>
    [:div.header-actions
+    ;; @info <language toggle button>
+    [lang-toggle]
+
     ;; @info <command palette button>
     [:button.palette-btn {:type "button"
-                          :aria-label "open quick navigation"
+                          :aria-label (i18n/t :header/palette-label)
                           :on-click palette/open!}
      "⌘k"]
 
