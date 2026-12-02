@@ -5,7 +5,8 @@
 
 ;; @secstart->@secname <nsrq>
 (ns bio-site.ui.pages.communication
-  (:require [bio-site.router :as router]
+  (:require [bio-site.i18n :as i18n]
+            [bio-site.router :as router]
             [bio-site.utils.reveal :refer [reveal-props]]))
 ;; @secend->@secname   <nsrq>
 
@@ -31,61 +32,54 @@
           :on-click (fn [e]
                       (.preventDefault e)
                       (router/navigate! "/about"))}
-      "← about"]]
+      (i18n/t :communication/back-about)]]
     ;; @secend->@secname   <back>
 
     ;; @secstart->@secname <commhero>
       ;; @info <page heading and short intro>
     [:section.comm-hero (reveal-props 0)
-     [:h1 "how to communicate"]
-     [:p "im all for chill, comfortable communication that feels adequate for everyone. "
-      "this page is a short guide on how to write me so we dont waste each others time."]]
+     [:h1 (i18n/t :communication/title)]
+     [:p (i18n/t :communication/intro)]]
     ;; @secend->@secname   <commhero>
 
     ;; @secstart->@secname <metaquestions>
       ;; @info <dont ask meta-questions, with bad examples as chat bubbles>
     [:section.comm-block (reveal-props 60)
-     [:h2 "dont ask meta-questions"]
+     [:h2 (i18n/t :communication/meta-title)]
 
-     [:p "a meta-question is a question that implies other questions instead of just asking:"]
+     [:p (i18n/t :communication/meta-intro)]
 
      ;; @secstart->@secname <badexamples> :: @secinfo <bad first messages>
      [:div.chat
-      [chat-bubble :bad "may i ask a question?"]
-      [chat-bubble :bad "hi. are you here?"]
-      [chat-bubble :bad "do you have a minute??"]
-      [chat-bubble :bad "i have a question about %topic%..."]]
+      [chat-bubble :bad (i18n/t :communication/bubble-ask)]
+      [chat-bubble :bad (i18n/t :communication/bubble-here)]
+      [chat-bubble :bad (i18n/t :communication/bubble-minute)]
+      [chat-bubble :bad (i18n/t :communication/bubble-topic)]]
      ;; @secend->@secname   <badexamples>
 
-     [:p "people type much slower than they speak. "
-      "asking right away opens up async communication - "
-      "if im offline, ill answer when im back "
-      "instead of staring at your \"hi\" and wondering what happened."]]
+     [:p (i18n/t :communication/meta-outro)]]
     ;; @secend->@secname   <metaquestions>
 
     ;; @secstart->@secname <goodmessage>
       ;; @info <what a good first message looks like, with a good example bubble>
     [:section.comm-block (reveal-props 80)
-     [:h2 "a good first message"]
+     [:h2 (i18n/t :communication/good-title)]
 
-     [:p "three things: context, what you already tried, and the actual question. for example:"]
+     [:p (i18n/t :communication/good-intro)]
 
      [:div.chat
-      [chat-bubble :good "hi! im trying to do x with y, already tried a and b, got error c - any ideas?"]]
+      [chat-bubble :good (i18n/t :communication/good-bubble)]]
 
-     [:p "languages - ru/en. code, languages, and tooling are always welcome. "
-      "i usually reply within a day or two."]]
+     [:p (i18n/t :communication/languages)]]
     ;; @secend->@secname   <goodmessage>
 
     ;; @secstart->@secname <boundaries>
       ;; @info <what i dont tolerate in communication>
     [:section.comm-block (reveal-props 100)
-     [:h2 "boundaries"]
+     [:h2 (i18n/t :communication/boundaries-title)]
 
-     [:p "what i dont tolerate: trolling, insults, bullying, "
-      "and messages with a trolling subtext - passive-aggressive jabs included."]
+     [:p (i18n/t :communication/boundaries-p1)]
 
-     [:p "im here for vibe, adequate communication thats comfortable for everyone. "
-      "cross the line and i just stop replying. no drama, no second chances lecture."]]]])
+     [:p (i18n/t :communication/boundaries-p2)]]]])
    ;; @secend->@secname <maincontainer>
 ;; @secend->@secname   <commpage>
