@@ -32,10 +32,9 @@
   .button-group .button-link { padding: 0.75rem 1rem; gap: 1rem; }
 
   .header {
-    font-size: 20px;
-    flex-wrap: wrap;
+    font-size: 14px;
 
-    .header-nav { gap: 1rem; }
+    .header-nav { gap: 0.1rem; }
   }
 
   .repos-grid {
@@ -113,13 +112,29 @@
   }
 
   .header {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: 18px;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.75rem;
+    transform: none;
+    max-width: none;
+    justify-content: space-between;
+    gap: 0.3rem;
+    padding: 0.3rem 0.4rem;
+    font-size: 14px;
 
     .header-nav {
-      gap: 1rem;
+      flex: 1 1 auto;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar { display: none; }
     }
+
+    .nav-item { padding: 0.45rem 0.5rem; }
+
+    .header-actions { gap: 0.25rem; }
   }
 
   .repos-grid { grid-template-columns: 1fr; }
@@ -153,7 +168,17 @@
   }
 
   .header {
-    font-size: 16px;
+    font-size: 13px;
+    gap: 0.2rem;
+
+    .nav-item { padding: 0.4rem 0.4rem; }
+
+    .palette-btn { display: none; }
+
+    .lang-btn {
+      font-size: 10px;
+      padding: 0.3rem 0.35rem;
+    }
   }
 }
 
