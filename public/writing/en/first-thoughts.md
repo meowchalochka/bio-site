@@ -17,4 +17,4 @@ this is the first entry. i will write my ideas here, sorted by category.
 
 ## how it works
 
-just another markdown file in `public/writing/`.
+just another markdown file in `public/writing/en/`.

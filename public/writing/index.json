@@ -1,6 +1,15 @@
 [
   {
     "slug": "first-thoughts",
+    "lang": "fi",
+    "title": "ensimmäiset ajatukset",
+    "category": "ideas",
+    "date": "2026-08-06",
+    "summary": "tänne kirjaan ideoita ja ajatuksia."
+  },
+  {
+    "slug": "first-thoughts",
+    "lang": "en",
     "title": "first thoughts",
     "category": "ideas",
     "date": "2026-08-06",

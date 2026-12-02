@@ -7,12 +7,20 @@ const manifest = join(root, 'public/writing/index.json');
 const out = join(root, 'src/bio_site/data/articles.cljs');
 
 const items = JSON.parse(readFileSync(manifest, 'utf8'));
-const fields = ['slug', 'title', 'category', 'date', 'summary'];
+const fields = ['slug', 'lang', 'title', 'category', 'date', 'summary', 'body'];
+
+const readBody = (it) => {
+  const file = join(root, 'public/writing', it.lang, `${it.slug}.md`);
+  const raw = readFileSync(file, 'utf8');
+  const fm = raw.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  return fm ? raw.slice(fm[0].length) : raw;
+};
 
 const entries = items.map((it) => {
   const kvs = fields
-    .filter((k) => it[k] != null && it[k] !== '')
-    .map((k) => `:${k} ${JSON.stringify(String(it[k]))}`)
+    .map((k) => [k, k === 'body' ? readBody(it) : it[k]])
+    .filter(([, v]) => v != null && v !== '')
+    .map(([k, v]) => `:${k} ${JSON.stringify(String(v))}`)
     .join(' ');
   return `  {${kvs}}`;
 });

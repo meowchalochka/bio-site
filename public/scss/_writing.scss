@@ -109,6 +109,8 @@ main.writing-container {
   }
 
   .writing-article {
+    animation: page-fade-in 0.24s ease both;
+
     .article-body {
       color: var(--accent-color);
       font-size: 1.05rem;

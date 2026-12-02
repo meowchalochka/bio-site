@@ -10,5 +10,6 @@
 ;; @secstart->@secname <articles>
   ;; @funcinfo <articles manifest, embedded at build time>
 (def articles
-  [  {:slug "first-thoughts" :title "first thoughts" :category "ideas" :date "2026-08-06" :summary "this is where i will dump my ideas and thoughts."}])
+  [  {:slug "first-thoughts" :lang "fi" :title "ensimmäiset ajatukset" :category "ideas" :date "2026-08-06" :summary "tänne kirjaan ideoita ja ajatuksia." :body "\n# ensimmäiset ajatukset\n\ntämä on ensimmäinen merkintä. kirjoitan ideani tänne kategorioittain.\n\n## mikä tämä sivu on\n\n- paikka puolivalmiille ideoille\n- lyhyitä artikkeleita asioista, jotka ärsyttävät tai innostavat minua\n- ehkä jotain hyödyllistä kirjoitettavaa\n\n## miten se toimii\n\nvain yksi markdown-tiedosto `public/writing/fi/`-kansiossa.\n"}
+  {:slug "first-thoughts" :lang "en" :title "first thoughts" :category "ideas" :date "2026-08-06" :summary "this is where i will dump my ideas and thoughts." :body "\n# first thoughts\n\nthis is the first entry. i will write my ideas here, sorted by category.\n\n## what this page is\n\n- a place for half-baked ideas\n- short articles about things that annoy or excite me\n- maybe some useful writing\n\n## how it works\n\njust another markdown file in `public/writing/en/`.\n"}])
 ;; @secend->@secname   <articles>
