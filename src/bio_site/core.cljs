@@ -8,6 +8,7 @@
   (:require [reagent.core :as r]
             [reagent.dom.client :as rdc]
             [bio-site.router :as router]
+            [bio-site.i18n :as i18n]
             [bio-site.utils.theme :as theme]
             [bio-site.ui.components.header :as header]
             [bio-site.ui.pages.home :as home]
@@ -51,6 +52,7 @@
 ;; @export   true
 (defn ^:export init []
   (theme/init)
+  (i18n/init)
   (router/init-popstate!)
   (rdc/render root [page-shell]))
 
